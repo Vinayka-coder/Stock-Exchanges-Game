@@ -35,8 +35,28 @@ GAMES = {
 # ---- (a) Pure-strategy Nash Equilibria -------------------------------------
 def pure_nash(payoffs):
     """Return list of (row, col) index pairs that are pure Nash Equilibria."""
-    # TODO (you may reuse your function from q4_nash_equilibria.py)
-    pass
+    equilibria = []
+
+ 
+    for i in range(2):
+        for j in range(2):
+            p1 = payoffs[i][j][0]
+            p2 = payoffs[i][j][1]
+            
+            p1_best = all(
+                p1 >= payoffs[r][j][0]
+                for r in range(2)
+            )
+            p2_best = all(
+                p2 >= payoffs[i][c][1]
+                for c in range(2)
+            )
+
+            # Both players must be playing best responses
+            if p1_best and p2_best:
+                equilibria.append((i, j))
+
+    return equilibria
 
 
 # ---- (b) Dominant strategies -----------------------------------------------
